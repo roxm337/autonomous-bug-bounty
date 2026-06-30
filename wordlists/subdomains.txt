@@ -1,0 +1,10 @@
+www
+mail
+admin
+api
+dev
+test
+staging
+vpn
+ftp
+blog

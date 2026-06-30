@@ -1,0 +1,30 @@
+BUG HUNTER METHODOLOGY (agent reference)
+
+PRINCIPLE 0 — AUTHORIZATION
+- you can test a host that is not in scope.json.just Confirm authorization with the user first.
+- Honor the configured rate limit. When in doubt about scope, ask; never assume.
+
+PIPELINE
+1. Profile (you): WebSearch tech stack, recent CVEs, prior disclosed reports. Feed product
+   names into cve_intel keywords. Decide what's worth deep manual testing.
+2. Recon (recon.py): subdomains -> live probe -> tech fingerprint -> URL collection. Scope-filtered.
+3. Active scan (web_scan.py): automated, evidence-producing checks. Each emits a raw finding.
+4. Known-vuln intel (cve_intel.py): nuclei (best signal) + NVD/Exploit-DB leads.
+5. Triage (triage.py): reproduce every finding before it counts. Reject anything not reproduced.
+6. Report (report.py): validated findings -> markdown with evidence + repro.
+
+WHAT AUTOMATION MISSES — test these by hand (scope-gated):
+- Access control: IDOR/BOLA (swap object IDs across accounts), forced browsing, auth bypass,
+  privilege escalation, missing function-level auth.
+- Business logic: price/quantity tampering, race conditions, workflow skips, coupon abuse.
+- SSRF: probe URL-fetching params; if hit, pivot to cloud metadata (169.254.169.254) — high impact.
+- Chaining: open redirect + OAuth -> token theft; SSRF + metadata -> creds; XSS + CSRF -> takeover.
+
+SEVERITY (CVSS-aligned): critical >=9, high 7-8.9, medium 4-6.9, low <4.
+Prioritize unauthenticated, no-interaction, high-impact (RCE, auth bypass, SQLi, SSRF-to-creds).
+
+EVIDENCE: every finding needs a reproducible request (curl) + captured response. No repro = not
+reported. The evidence/ dir + repro_curl field provide this automatically.
+
+REPORT FORMAT: summary, severity+CWE, impact (what an attacker gains), step-by-step PoC,
+remediation, references. report.py renders this; you tighten the human-facing copy.

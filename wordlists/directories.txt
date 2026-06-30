@@ -1,0 +1,7 @@
+admin
+login
+wp-admin
+api/v1
+backup
+config
+.git
