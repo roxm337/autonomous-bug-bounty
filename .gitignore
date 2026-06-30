@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+venv/
+.venv/
+env/
+
+# macOS
+.DS_Store
+
+# Hunt output — generated, target-specific, may contain sensitive data
+# (scope.json with auth creds, evidence captures, findings, reports)
+hunt_*/
+scripts/hunt_*/
+*/hunt_*/
+
+# Caches
+.cache/
+*.cache
+cve_cache/
+kev_cache/
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs / temp
+*.log
+worklog.jsonl
+*.tmp
